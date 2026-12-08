@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#165c45" />
+<meta name="description" content="Rekomendasi wisata Kabupaten Sukabumi berdasarkan minat dan batas perjalanan." />
+<meta property="og:title" content="Rekomendasi Wisata — JEJAKBUMI" />
+<meta property="og:description" content="Rekomendasi wisata Kabupaten Sukabumi berdasarkan minat dan batas perjalanan." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/svg+xml" href="./assets/jejakbumi-icon.svg" />
+<title>Rekomendasi Wisata — JEJAKBUMI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="rekomendasi">
+<div id="site-header"></div>
+<main>
+<section class="recommend-section page-recommend" id="rekomendasi" aria-labelledby="recommend-title"><div class="shell recommend-shell">
+<div class="section-heading recommend-heading"><div><span class="eyebrow eyebrow-green">DIRANCANG UNTUK CARA JALAN-JALANMU</span><h1 id="recommend-title">Bukan sekadar dekat.<br /><em>Tapi cocok untukmu.</em></h1><p class="section-description">Pilih minatmu, atur batas perjalanan, lalu lihat destinasi yang paling sesuai.</p></div><div class="algorithm-stamp"><span>WCBF</span><small>Weighted Content-Based<br />Filtering</small></div></div>
+<div class="recommend-layout"><form class="preference-panel" id="preference-form">
+<div class="panel-title"><span class="panel-step">01</span><div><h3>Seperti apa perjalananmu?</h3><p>Pilih hal yang paling kamu cari.</p></div></div><div class="preference-groups" id="preference-groups"></div><div class="panel-divider"></div>
+<div class="panel-title compact"><span class="panel-step">02</span><div><h3>Atur batas perjalanan</h3><p>Batas aktif menjadi filter wajib.</p></div></div>
+<div class="limit-grid">
+<label class="field-label" for="budget-limit">Batas biaya tiket <span>per orang</span><select id="budget-limit"><option value="">Tidak dibatasi</option><option value="25000">Maks. Rp25.000</option><option value="50000">Maks. Rp50.000</option><option value="100000">Maks. Rp100.000</option></select></label>
+<label class="field-label" for="distance-limit">Jarak jalan maksimal <span id="distance-value">Tidak dibatasi</span><select id="distance-limit"><option value="">Tidak dibatasi</option><option value="25">25 km</option><option value="50">50 km</option><option value="100">100 km</option><option value="250">250 km</option></select></label>
+<label class="field-label" for="time-limit">Waktu tempuh maksimal <span id="time-value">Tidak dibatasi</span><select id="time-limit"><option value="">Tidak dibatasi</option><option value="1">1 jam</option><option value="2">2 jam</option><option value="4">4 jam</option><option value="6">6 jam</option></select></label>
+<label class="field-label" for="travel-mode">Moda perjalanan <span>untuk estimasi rute</span><select id="travel-mode"><option value="driving">Mobil / motor</option><option value="cycling">Sepeda</option><option value="walking">Jalan kaki</option></select></label></div>
+<div class="origin-inline"><div class="origin-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10.2c0 5.4-8 11-8 11s-8-5.6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></div><div class="origin-copy"><strong id="origin-status">Tentukan titik awal</strong><span id="origin-detail">Gunakan lokasi perangkat atau cari lokasi manual.</span></div><button class="button button-soft" id="set-location" type="button">Pilih lokasi</button></div>
+<div class="manual-origin" id="manual-origin" hidden><label class="sr-only" for="origin-search">Cari titik awal</label><input id="origin-search" type="search" placeholder="Contoh: Alun-alun Palabuhanratu" /><button class="button button-outline" id="origin-search-button" type="button">Cari titik</button><small>Pencarian lokasi menggunakan OpenStreetMap.</small></div>
+<button class="button button-green recommend-submit" type="submit">Tampilkan rekomendasi <span aria-hidden="true">→</span></button><p class="privacy-hint"><span>⌑</span> Titik awal hanya berada di sesi ini. Saat menghitung batas jarak atau rute, koordinat dikirim ke layanan peta.</p>
+</form>
+<div class="results-panel" aria-live="polite"><div class="results-topline"><span class="eyebrow">HASIL UNTUKMU</span><span class="results-count" id="results-count">MENUNGGU PREFERENSI</span></div><div id="recommendation-results" class="recommendation-results"><div class="empty-state"><div class="empty-illustration" aria-hidden="true"><span class="sun-disc"></span><span class="hill hill-one"></span><span class="hill hill-two"></span><span class="empty-path"></span></div><span class="empty-number">MULAI DARI MINATMU</span><h3>Perjalanan yang pas<br />dimulai dari pilihanmu.</h3><p>Pilih kategori atau aktivitas di samping, lalu kami urutkan destinasi dengan Weighted Cosine Similarity.</p></div></div><div class="weight-legend"><span>Bobot awal penelitian</span><div><b>Kategori <i>35%</i></b><b>Aktivitas <i>30%</i></b><b>Pengalaman <i>20%</i></b><b>Fasilitas <i>15%</i></b></div><small>Parameter prototipe; perlu divalidasi pada penelitian.</small></div></div></div>
+</div></section></main>
+<div id="site-footer"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

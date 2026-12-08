@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#165c45" />
+<meta name="description" content="Lihat estimasi jalur wisata Kabupaten Sukabumi." />
+<meta property="og:title" content="Peta dan Rute — JEJAKBUMI" />
+<meta property="og:description" content="Lihat estimasi jalur wisata Kabupaten Sukabumi." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/svg+xml" href="./assets/jejakbumi-icon.svg" />
+<title>Peta dan Rute — JEJAKBUMI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="rute">
+<div id="site-header"></div>
+<main>
+<section class="section route-section shell" id="jelajah" aria-labelledby="route-title">
+<div class="section-heading route-heading"><div><span class="eyebrow">DARI TITIKMU KE TUJUAN</span><h1 id="route-title">Pilih jalur, <em>bukan cuma tujuan.</em></h1><p class="section-description">Tentukan asal dan destinasi untuk melihat estimasi rute di peta.</p></div><div class="route-note-pill"><span class="live-dot"></span> Peta interaktif</div></div>
+<div class="route-layout"><div class="map-frame"><div id="map" role="application" aria-label="Peta destinasi dan rute di Kabupaten Sukabumi"></div><div class="map-overlay map-overlay-top"><span class="map-label-dot"></span><span>KABUPATEN SUKABUMI</span><button id="map-location" type="button" aria-label="Gunakan lokasi saya di peta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button></div><div class="map-legend"><span><i class="legend-origin"></i> Titik awal</span><span><i class="legend-destination"></i> Destinasi</span><span><i class="legend-route"></i> Rute cepat</span></div><div class="map-disclaimer">Garis rute adalah estimasi, bukan kondisi jalan terkini.</div></div>
+<aside class="route-panel"><div class="route-panel-header"><span class="eyebrow">RUTE PERJALANAN</span><h2 id="route-destination-title">Pilih destinasi</h2><p id="route-origin-label">Titik awal belum ditentukan.</p></div>
+<div class="route-choices" id="route-choices">
+<article class="route-choice fastest-choice" id="fastest-choice" data-route-choice="fastest" role="button" tabindex="0" aria-pressed="false"><div class="route-choice-icon fast-icon">↗</div><div class="route-choice-copy"><span>RUTE TERCEPAT</span><strong id="fastest-summary">Belum dihitung</strong><small id="fastest-detail">Pilih asal dan destinasi untuk estimasi.</small></div><span class="choice-badge">CEPAT</span></article>
+<article class="route-choice shortest-choice" id="shortest-choice" data-route-choice="shortest" role="button" tabindex="0" aria-pressed="false"><div class="route-choice-icon shortest-icon">↔</div><div class="route-choice-copy"><span>RUTE TERDEKAT</span><strong id="shortest-summary">Belum dihitung</strong><small id="shortest-detail">Pilih asal dan tujuan untuk mencari alternatif terpendek.</small></div></article>
+<article class="route-choice unavailable-choice"><div class="route-choice-icon safe-icon">⌁</div><div class="route-choice-copy"><span>RUTE TERAMAN</span><strong>Belum tersedia</strong><small>Memerlukan data kondisi dan risiko jalan yang bersumber serta tervalidasi.</small></div></article>
+<article class="route-choice unavailable-choice"><div class="route-choice-icon scenic-icon">✳</div><div class="route-choice-copy"><span>RUTE TERINDAH</span><strong>Belum tersedia</strong><small>Memerlukan titik panorama terverifikasi di sepanjang jalan.</small></div></article></div>
+<div class="route-bottom"><label class="field-label route-mode-label" for="route-mode">Moda perjalanan<select id="route-mode"><option value="driving">Mobil / motor</option><option value="cycling">Sepeda</option><option value="walking">Jalan kaki</option></select></label><a class="button button-green maps-button disabled" id="google-maps-link" href="#" target="_blank" rel="noreferrer" aria-disabled="true">Buka Google Maps <span aria-hidden="true">↗</span></a><p class="route-caveat" id="route-caveat">Estimasi rute tidak menunjukkan kondisi lalu lintas atau jaminan keselamatan.</p></div></aside></div>
+<div class="route-origin-row"><div class="origin-inline"><div class="origin-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10.2c0 5.4-8 11-8 11s-8-5.6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></div><div class="origin-copy"><strong id="origin-status">Titik awal belum ditentukan</strong><span id="origin-detail">Izinkan akses lokasi atau masukkan lokasi awal.</span></div><button class="button button-soft" id="set-location" type="button">Pilih lokasi</button></div><div class="manual-origin" id="manual-origin" hidden><label class="sr-only" for="origin-search">Cari titik awal</label><input id="origin-search" type="search" placeholder="Contoh: Alun-alun Palabuhanratu" /><button class="button button-outline" id="origin-search-button" type="button">Cari titik</button><small>Pencarian lokasi menggunakan OpenStreetMap.</small></div></div>
+<div class="route-privacy"><span class="privacy-icon">i</span><p><strong>Privasi &amp; akurasi.</strong> JEJAKBUMI tidak mewajibkan login atau menyimpan titik awal. Untuk menghitung jarak/rute, koordinat asal dan tujuan dikirim ke layanan routing publik; navigasi Google Maps dibuka hanya setelah tombol dipilih.</p></div>
+</section></main>
+<div id="site-footer"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>

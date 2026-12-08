@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#165c45" />
+<meta name="description" content="Jelajahi pilihan destinasi wisata di Kabupaten Sukabumi." />
+<meta property="og:title" content="Wisata Kabupaten Sukabumi — JEJAKBUMI" />
+<meta property="og:description" content="Jelajahi pilihan destinasi wisata di Kabupaten Sukabumi." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/svg+xml" href="./assets/jejakbumi-icon.svg" />
+<title>Wisata Kabupaten Sukabumi — JEJAKBUMI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="wisata">
+<div id="site-header"></div>
+<main>
+<section class="page-heading shell"><span class="eyebrow">DIREKTORI DESTINASI</span><h1>Wisata Kabupaten <em>Sukabumi.</em></h1><p>Pilih tujuan dari pantai, air terjun, hutan, hingga kawasan geopark.</p>
+<form class="directory-search-form" id="search-form">
+<label class="search-input-wrap" for="site-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="site-search" type="search" placeholder="Cari nama wisata atau kecamatan..." autocomplete="off" /></label>
+<label class="sr-only" for="search-category">Pilih kategori</label><select id="search-category" class="search-category"><option value="all">Semua kategori</option><option value="pantai">Pantai</option><option value="curug">Curug</option><option value="pegunungan">Pegunungan</option><option value="geopark">Geopark</option><option value="petualangan">Petualangan</option></select><button class="button button-green" type="submit">Cari wisata <span aria-hidden="true">→</span></button>
+</form></section>
+<section class="section shell directory-page" id="wisata" aria-labelledby="wisata-title">
+<div class="section-heading"><div><span class="eyebrow">PILIHAN UNTUKMU</span><h2 id="wisata-title">Tempat yang <em>memanggilmu.</em></h2><p class="section-description">Pilihan awal destinasi Kabupaten Sukabumi.</p></div><span class="directory-count" id="directory-count">Memuat destinasi…</span></div>
+<div class="filter-row" id="category-filters" aria-label="Filter kategori"><button class="filter-chip selected" type="button" data-filter="all">Semua wisata</button><button class="filter-chip" type="button" data-filter="pantai">Pantai</button><button class="filter-chip" type="button" data-filter="curug">Curug</button><button class="filter-chip" type="button" data-filter="pegunungan">Pegunungan</button><button class="filter-chip" type="button" data-filter="geopark">Geopark</button><button class="filter-chip" type="button" data-filter="petualangan">Petualangan</button></div>
+<div class="destination-grid" id="destination-grid"></div>
+<div class="data-note"><span class="note-icon">i</span><p>Informasi ini merupakan pilihan awal, bukan daftar lengkap. Gambar, rating, ulasan, alamat, dan keterangan dapat berubah. Pastikan jam kunjungan dan harga tiket kembali kepada pengelola sebelum berangkat.</p></div>
+</section></main>
+<div id="site-footer"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

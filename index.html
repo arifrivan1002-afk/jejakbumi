@@ -1,273 +1,62 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#165c45" />
-    <meta name="description" content="JEJAKBUMI membantu menemukan destinasi wisata Kabupaten Sukabumi berdasarkan minat dan batas perjalanan." />
-    <meta property="og:title" content="JEJAKBUMI — Explore Sukabumi" />
-    <meta property="og:description" content="Temukan destinasi, pilih jalur, nikmati perjalanan." />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="./assets/jejakbumi-icon.svg" />
-    <title>JEJAKBUMI — Explore Sukabumi</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="announcement">
-      <span class="announcement-dot" aria-hidden="true"></span>
-      <span>Ruang jelajah baru untuk setiap sudut Kabupaten Sukabumi</span>
-      <a href="#jelajah">Mulai menjelajah <span aria-hidden="true">↗</span></a>
-    </div>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#165c45" />
+<meta name="description" content="Temukan destinasi, pilih jalur, nikmati perjalanan di Kabupaten Sukabumi." />
+<meta property="og:title" content="JEJAKBUMI — Explore Sukabumi" />
+<meta property="og:description" content="Temukan destinasi, pilih jalur, nikmati perjalanan di Kabupaten Sukabumi." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/svg+xml" href="./assets/jejakbumi-icon.svg" />
+<title>JEJAKBUMI — Explore Sukabumi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <header class="site-header">
-      <div class="shell nav-shell">
-        <a class="brand" href="#beranda" aria-label="JEJAKBUMI, beranda">
-          <span class="brand-mark"><img src="./assets/jejakbumi-icon.svg" alt="" width="39" height="39" /></span>
-          <span class="brand-word">JEJAK<span>BUMI</span></span>
-        </a>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+<div id="site-header"></div>
+<main>
+<section class="hero shell" aria-labelledby="hero-title">
+<img class="hero-image" src="https://www.visitsukabumi.com/storage/places/01M25G57A27QZBG2TEMJ6V10B6.jpg" alt="Curug Sawer di kawasan Situ Gunung" fetchpriority="high" />
+<div class="hero-shade"></div>
+<div class="hero-content">
+<div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> EXPLORE SUKABUMI</div>
+<h1 id="hero-title">Temukan Destinasi.<br />Pilih Jalur.<br /><em>Nikmati Perjalanan.</em></h1>
+<p>Jelajahi pesona Kabupaten Sukabumi dari pantai hingga pegunungan.</p>
+<div class="hero-actions"><a class="button button-sand" href="wisata.html">Jelajahi wisata <span aria-hidden="true">↗</span></a><a class="hero-text-link" href="rute.html">Lihat rute <span aria-hidden="true">→</span></a></div>
+<div class="hero-trust"><span class="trust-icon">✳</span> Tanpa akun. Lokasi dipakai untuk menghitung jarak dan rute.</div>
+</div>
+<div class="hero-aside"><span class="aside-label">DARI LAUT KE HIGHLAND</span><span class="aside-number">01 <i>/</i> 03</span><span class="aside-caption">Utara · Tengah · Selatan</span></div>
+<div class="hero-search-card">
+<div class="search-intro"><span class="search-kicker">CARI TEMPAT FAVORITMU</span><strong>Perjalanan dimulai dari sini.</strong></div>
+<form class="search-form" id="search-form">
+<label class="search-input-wrap" for="site-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="site-search" type="search" placeholder="Cari pantai, curug, gunung..." autocomplete="off" /></label>
+<label class="sr-only" for="search-category">Pilih kategori</label>
+<select id="search-category" class="search-category"><option value="all">Semua kategori</option><option value="pantai">Pantai</option><option value="curug">Curug</option><option value="pegunungan">Pegunungan</option><option value="geopark">Geopark</option><option value="petualangan">Petualangan</option></select>
+<button class="button button-green search-submit" type="submit">Cari wisata <span aria-hidden="true">→</span></button>
+</form>
+</div>
+</section>
+<section class="corridor-strip shell" aria-label="Koridor wisata Sukabumi">
+<div class="corridor-heading"><span class="eyebrow">SATU KABUPATEN, BANYAK CERITA</span><strong>Jelajahi tiga koridor</strong></div>
+<a class="corridor-card" href="wisata.html?koridor=Utara"><span class="corridor-index">01</span><span><b>Sukabumi Utara</b><small>Highland &amp; hutan</small></span><span class="corridor-arrow">↗</span></a>
+<a class="corridor-card" href="wisata.html?koridor=Tengah"><span class="corridor-index">02</span><span><b>Sukabumi Tengah</b><small>Curug &amp; petualangan</small></span><span class="corridor-arrow">↗</span></a>
+<a class="corridor-card" href="wisata.html?koridor=Selatan"><span class="corridor-index">03</span><span><b>Sukabumi Selatan</b><small>Geopark &amp; pesisir</small></span><span class="corridor-arrow">↗</span></a>
+</section>
+<section class="page-shortcuts shell">
+<div class="section-heading"><div><span class="eyebrow">JELAJAHI DENGAN CARA KAMU</span><h2>Mulai dari <em>mana saja.</em></h2><p class="section-description">Cari tempat, temukan yang sesuai minat, lalu rencanakan perjalanan.</p></div></div>
+<div class="shortcut-grid">
+<a class="shortcut-card" href="wisata.html"><span>01</span><strong>Direktori wisata</strong><p>Lihat pilihan pantai, curug, dan destinasi Kabupaten Sukabumi.</p><b>Jelajahi wisata ↗</b></a>
+<a class="shortcut-card" href="rekomendasi.html"><span>02</span><strong>Rekomendasi personal</strong><p>Atur minat dan batas perjalanan untuk menemukan tujuan yang cocok.</p><b>Atur preferensi ↗</b></a>
+<a class="shortcut-card" href="rute.html"><span>03</span><strong>Peta dan rute</strong><p>Bandingkan estimasi jalur tercepat dan terdekat.</p><b>Rencanakan rute ↗</b></a>
+</div>
+</section></main>
+<div id="site-footer"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-        <nav class="main-nav" aria-label="Navigasi utama">
-          <a class="nav-link active" href="#beranda">Beranda</a>
-          <a class="nav-link" href="#wisata">Wisata</a>
-          <a class="nav-link" href="#rekomendasi">Rekomendasi</a>
-          <a class="nav-link" href="#jelajah">Rute</a>
-        </nav>
-
-        <button class="button button-outline location-nav" id="header-location" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10.2c0 5.4-8 11-8 11s-8-5.6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <span id="header-location-label">Gunakan lokasi</span>
-        </button>
-        <button class="menu-toggle" id="menu-toggle" aria-label="Buka navigasi" aria-expanded="false" type="button"><span></span><span></span></button>
-      </div>
-    </header>
-
-    <main id="beranda">
-      <section class="hero shell" aria-labelledby="hero-title">
-        <img class="hero-image" src="https://www.visitsukabumi.com/storage/places/01M25G57A27QZBG2TEMJ6V10B6.jpg" alt="Curug Sawer di kawasan Situ Gunung" fetchpriority="high" />
-        <div class="hero-shade"></div>
-        <div class="hero-content">
-          <div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> EXPLORE SUKABUMI</div>
-          <h1 id="hero-title">Temukan Destinasi.<br />Pilih Jalur.<br /><em>Nikmati Perjalanan.</em></h1>
-          <p>Jelajahi pesona Kabupaten Sukabumi dari pantai hingga pegunungan.</p>
-          <div class="hero-actions">
-            <button class="button button-sand" id="hero-location" type="button">Temukan wisata di sekitarmu <span aria-hidden="true">↗</span></button>
-            <a class="hero-text-link" href="#wisata">Lihat semua wisata <span aria-hidden="true">↓</span></a>
-          </div>
-          <div class="hero-trust"><span class="trust-icon">✳</span> Tanpa akun. Lokasi dipakai untuk menghitung jarak dan rute.</div>
-        </div>
-        <div class="hero-aside">
-          <span class="aside-label">DARI LAUT KE HIGHLAND</span>
-          <span class="aside-number">01 <i>/</i> 03</span>
-          <span class="aside-caption">Utara · Tengah · Selatan</span>
-        </div>
-        <div class="hero-search-card">
-          <div class="search-intro">
-            <span class="search-kicker">CARI TEMPAT FAVORITMU</span>
-            <strong>Perjalanan dimulai dari sini.</strong>
-          </div>
-          <form class="search-form" id="search-form">
-            <label class="search-input-wrap" for="site-search">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-              <input id="site-search" type="search" placeholder="Cari pantai, curug, gunung..." autocomplete="off" />
-            </label>
-            <label class="sr-only" for="search-category">Pilih kategori</label>
-            <select id="search-category" class="search-category">
-              <option value="all">Semua kategori</option>
-              <option value="pantai">Pantai</option>
-              <option value="curug">Curug</option>
-              <option value="pegunungan">Pegunungan</option>
-              <option value="geopark">Geopark</option>
-              <option value="petualangan">Petualangan</option>
-            </select>
-            <button class="button button-green search-submit" type="submit">Cari wisata <span aria-hidden="true">→</span></button>
-          </form>
-        </div>
-      </section>
-
-      <section class="corridor-strip shell" aria-label="Koridor wisata Sukabumi">
-        <div class="corridor-heading"><span class="eyebrow">SATU KABUPATEN, BANYAK CERITA</span><strong>Jelajahi tiga koridor</strong></div>
-        <a class="corridor-card" href="#wisata" data-corridor="Utara"><span class="corridor-index">01</span><span><b>Sukabumi Utara</b><small>Highland &amp; hutan</small></span><span class="corridor-arrow">↗</span></a>
-        <a class="corridor-card" href="#wisata" data-corridor="Tengah"><span class="corridor-index">02</span><span><b>Sukabumi Tengah</b><small>Curug &amp; petualangan</small></span><span class="corridor-arrow">↗</span></a>
-        <a class="corridor-card" href="#wisata" data-corridor="Selatan"><span class="corridor-index">03</span><span><b>Sukabumi Selatan</b><small>Geopark &amp; pesisir</small></span><span class="corridor-arrow">↗</span></a>
-      </section>
-
-      <section class="section shell" id="wisata" aria-labelledby="wisata-title">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">PILIHAN UNTUKMU</span>
-            <h2 id="wisata-title">Tempat yang <em>memanggilmu.</em></h2>
-            <p class="section-description">Dari suara air terjun sampai debur ombak selatan.</p>
-          </div>
-          <a class="text-link" href="#wisata-list">Jelajahi direktori <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="filter-row" id="category-filters" aria-label="Filter kategori">
-          <button class="filter-chip selected" type="button" data-filter="all">Semua wisata</button>
-          <button class="filter-chip" type="button" data-filter="pantai">Pantai</button>
-          <button class="filter-chip" type="button" data-filter="curug">Curug</button>
-          <button class="filter-chip" type="button" data-filter="pegunungan">Pegunungan</button>
-          <button class="filter-chip" type="button" data-filter="geopark">Geopark</button>
-          <button class="filter-chip" type="button" data-filter="petualangan">Petualangan</button>
-          <span class="directory-count" id="directory-count">7 destinasi Kabupaten</span>
-        </div>
-        <div class="destination-grid" id="destination-grid"></div>
-        <div class="data-note"><span class="note-icon">i</span><p><strong>Data bersumber dari Visit Sukabumi.</strong> Ini pilihan destinasi di Kabupaten Sukabumi, bukan daftar lengkap seluruh wisata. Rating, jumlah ulasan, alamat, gambar, dan keterangan dapat berubah; pastikan detail perjalanan kembali ke sumber.</p><a href="https://www.visitsukabumi.com/public/place" target="_blank" rel="noopener noreferrer">Sumber data ↗</a></div>
-      </section>
-
-      <section class="recommend-section" id="rekomendasi" aria-labelledby="recommend-title">
-        <div class="shell recommend-shell">
-          <div class="section-heading recommend-heading">
-            <div>
-              <span class="eyebrow eyebrow-green">DIRANCANG UNTUK CARA JALAN-JALANMU</span>
-              <h2 id="recommend-title">Bukan sekadar dekat.<br /><em>Tapi cocok untukmu.</em></h2>
-              <p class="section-description">Pilih minatmu, atur batas perjalanan, lalu lihat destinasi yang paling sesuai.</p>
-            </div>
-            <div class="algorithm-stamp"><span>WCBF</span><small>Weighted Content-Based<br />Filtering</small></div>
-          </div>
-
-          <div class="recommend-layout">
-            <form class="preference-panel" id="preference-form">
-              <div class="panel-title"><span class="panel-step">01</span><div><h3>Seperti apa perjalananmu?</h3><p>Pilih hal yang paling kamu cari.</p></div></div>
-              <div class="preference-groups" id="preference-groups"></div>
-              <div class="panel-divider"></div>
-              <div class="panel-title compact"><span class="panel-step">02</span><div><h3>Atur batas perjalanan</h3><p>Batas aktif menjadi filter wajib.</p></div></div>
-              <div class="limit-grid">
-                <label class="field-label" for="budget-limit">Batas biaya tiket <span>per orang</span>
-                  <select id="budget-limit"><option value="">Tidak dibatasi</option><option value="25000">Maks. Rp25.000</option><option value="50000">Maks. Rp50.000</option><option value="100000">Maks. Rp100.000</option></select>
-                </label>
-                <label class="field-label" for="distance-limit">Jarak jalan maksimal <span id="distance-value">Tidak dibatasi</span>
-                  <select id="distance-limit"><option value="">Tidak dibatasi</option><option value="25">25 km</option><option value="50">50 km</option><option value="100">100 km</option><option value="250">250 km</option></select>
-                </label>
-                <label class="field-label" for="time-limit">Waktu tempuh maksimal <span id="time-value">Tidak dibatasi</span>
-                  <select id="time-limit"><option value="">Tidak dibatasi</option><option value="1">1 jam</option><option value="2">2 jam</option><option value="4">4 jam</option><option value="6">6 jam</option></select>
-                </label>
-                <label class="field-label" for="travel-mode">Moda perjalanan <span>untuk estimasi rute</span>
-                  <select id="travel-mode"><option value="driving">Mobil / motor</option><option value="cycling">Sepeda</option><option value="walking">Jalan kaki</option></select>
-                </label>
-              </div>
-              <div class="origin-inline">
-                <div class="origin-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10.2c0 5.4-8 11-8 11s-8-5.6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
-                <div class="origin-copy"><strong id="origin-status">Tentukan titik awal</strong><span id="origin-detail">Gunakan lokasi perangkat atau cari lokasi manual.</span></div>
-                <button class="button button-soft" id="set-location" type="button">Pilih lokasi</button>
-              </div>
-              <div class="manual-origin" id="manual-origin" hidden>
-                <label class="sr-only" for="origin-search">Cari titik awal</label>
-                <input id="origin-search" type="search" placeholder="Contoh: Alun-alun Palabuhanratu" />
-                <button class="button button-outline" id="origin-search-button" type="button">Cari titik</button>
-                <small>Pencarian lokasi menggunakan OpenStreetMap.</small>
-              </div>
-              <button class="button button-green recommend-submit" type="submit">Tampilkan rekomendasi <span aria-hidden="true">→</span></button>
-              <p class="privacy-hint"><span>⌑</span> Saat halaman dibuka, browser meminta izin lokasi. Titik awal hanya berada di sesi ini; saat menghitung rute, koordinat dikirim ke layanan peta.</p>
-            </form>
-
-            <div class="results-panel" aria-live="polite">
-              <div class="results-topline"><span class="eyebrow">HASIL UNTUKMU</span><span class="results-count" id="results-count">MENUNGGU PREFERENSI</span></div>
-              <div id="recommendation-results" class="recommendation-results">
-                <div class="empty-state">
-                  <div class="empty-illustration" aria-hidden="true"><span class="sun-disc"></span><span class="hill hill-one"></span><span class="hill hill-two"></span><span class="empty-path"></span></div>
-                  <span class="empty-number">MULAI DARI MINATMU</span>
-                  <h3>Perjalanan yang pas<br />dimulai dari pilihanmu.</h3>
-                  <p>Pilih kategori atau aktivitas di samping, lalu kami urutkan destinasi dengan Weighted Cosine Similarity.</p>
-                </div>
-              </div>
-              <div class="weight-legend">
-                <span>Bobot awal penelitian</span>
-                <div><b>Kategori <i>35%</i></b><b>Aktivitas <i>30%</i></b><b>Pengalaman <i>20%</i></b><b>Fasilitas <i>15%</i></b></div>
-                <small>Parameter prototipe; perlu divalidasi pada penelitian.</small>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section route-section shell" id="jelajah" aria-labelledby="route-title">
-        <div class="section-heading route-heading">
-          <div>
-            <span class="eyebrow">DARI TITIKMU KE TUJUAN</span>
-            <h2 id="route-title">Pilih jalur, <em>bukan cuma tujuan.</em></h2>
-            <p class="section-description">Tentukan asal dan destinasi untuk melihat estimasi rute di peta.</p>
-          </div>
-          <div class="route-note-pill"><span class="live-dot"></span> Peta interaktif</div>
-        </div>
-        <div class="route-layout">
-          <div class="map-frame">
-            <div id="map" role="application" aria-label="Peta destinasi dan rute di Kabupaten Sukabumi"></div>
-            <div class="map-overlay map-overlay-top"><span class="map-label-dot"></span><span>KABUPATEN SUKABUMI</span><button id="map-location" type="button" aria-label="Gunakan lokasi saya di peta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button></div>
-            <div class="map-legend"><span><i class="legend-origin"></i> Titik awal</span><span><i class="legend-destination"></i> Destinasi</span><span><i class="legend-route"></i> Rute cepat</span></div>
-            <div class="map-disclaimer">Garis rute adalah estimasi, bukan kondisi jalan terkini.</div>
-          </div>
-          <aside class="route-panel">
-            <div class="route-panel-header"><span class="eyebrow">RUTE PERJALANAN</span><h3 id="route-destination-title">Pilih destinasi</h3><p id="route-origin-label">Titik awal belum ditentukan.</p></div>
-            <div class="route-choices" id="route-choices">
-              <article class="route-choice fastest-choice" id="fastest-choice" data-route-choice="fastest" role="button" tabindex="0" aria-pressed="false">
-                <div class="route-choice-icon fast-icon">↗</div>
-                <div class="route-choice-copy"><span>RUTE TERCEPAT</span><strong id="fastest-summary">Belum dihitung</strong><small id="fastest-detail">Pilih asal dan destinasi untuk estimasi.</small></div>
-                <span class="choice-badge">CEPAT</span>
-              </article>
-              <article class="route-choice shortest-choice" id="shortest-choice" data-route-choice="shortest" role="button" tabindex="0" aria-pressed="false">
-                <div class="route-choice-icon shortest-icon">↔</div>
-                <div class="route-choice-copy"><span>RUTE TERDEKAT</span><strong id="shortest-summary">Belum dihitung</strong><small id="shortest-detail">Pilih asal dan tujuan untuk mencari alternatif terpendek.</small></div>
-              </article>
-              <article class="route-choice unavailable-choice" title="Data risiko jalan belum tersedia">
-                <div class="route-choice-icon safe-icon">⌁</div>
-                <div class="route-choice-copy"><span>RUTE TERAMAN</span><strong>Belum tersedia</strong><small>Memerlukan data kondisi dan risiko jalan yang bersumber serta tervalidasi.</small></div>
-                <span class="lock-icon">◌</span>
-              </article>
-              <article class="route-choice unavailable-choice" title="Data waypoint pemandangan belum tersedia">
-                <div class="route-choice-icon scenic-icon">✳</div>
-                <div class="route-choice-copy"><span>RUTE TERINDAH</span><strong>Belum tersedia</strong><small>Memerlukan titik panorama terverifikasi di sepanjang jalan.</small></div>
-                <span class="lock-icon">◌</span>
-              </article>
-            </div>
-            <div class="route-bottom">
-              <label class="field-label route-mode-label" for="route-mode">Moda perjalanan
-                <select id="route-mode"><option value="driving">Mobil / motor</option><option value="cycling">Sepeda</option><option value="walking">Jalan kaki</option></select>
-              </label>
-              <a class="button button-green maps-button disabled" id="google-maps-link" href="#" target="_blank" rel="noreferrer" aria-disabled="true">Buka Google Maps <span aria-hidden="true">↗</span></a>
-              <p class="route-caveat" id="route-caveat">Google Maps memberikan navigasi terkini. Label aman dan indah tidak ditampilkan tanpa data pendukung.</p>
-            </div>
-          </aside>
-        </div>
-        <div class="route-privacy"><span class="privacy-icon">i</span><p><strong>Privasi &amp; akurasi.</strong> Saat halaman dibuka, browser meminta izin lokasi. JEJAKBUMI tidak mewajibkan login atau menyimpan titik awal. Untuk menghitung jarak/rute, koordinat asal dan tujuan dikirim ke layanan routing publik; Google Maps dibuka hanya setelah tombol dipilih.</p></div>
-      </section>
-
-      <section class="closing-banner shell">
-        <img src="https://www.visitsukabumi.com/storage/places/01M25F6K7CFB6Q6B2MQ7RTZHP0.jpg" alt="Pesisir Pantai Citepus di Kabupaten Sukabumi" loading="lazy" />
-        <div class="closing-shade"></div>
-        <div class="closing-copy"><span class="eyebrow eyebrow-light">SUKABUMI MENUNGGU</span><h2>Lebih banyak jalan.<br /><em>Lebih banyak cerita.</em></h2><a href="#wisata" class="button button-sand">Mulai jelajah <span aria-hidden="true">↗</span></a></div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="shell footer-main">
-        <div class="footer-brand-block"><a class="brand brand-footer" href="#beranda" aria-label="JEJAKBUMI, beranda"><span class="brand-mark"><img src="./assets/jejakbumi-icon.svg" alt="" width="39" height="39" /></span><span class="brand-word">JEJAK<span>BUMI</span></span></a><p>Temukan destinasi. Pilih jalur.<br />Nikmati perjalanan.</p></div>
-        <div class="footer-links"><div><span>JELAJAHI</span><a href="#wisata">Direktori wisata</a><a href="#rekomendasi">Rekomendasi</a><a href="#jelajah">Peta &amp; rute</a></div><div><span>SUMBER &amp; CATATAN</span><a href="https://www.visitsukabumi.com/public/place" target="_blank" rel="noopener noreferrer">Visit Sukabumi ↗</a><a href="#tentang-kami" id="about-link">Tentang Kami</a></div></div>
-      </div>
-      <div class="shell footer-bottom"><span>© 2026 JEJAKBUMI · Rancang bangun sistem rekomendasi wisata</span><span>Dibuat untuk menjelajah Kabupaten Sukabumi dengan lebih terarah.</span></div>
-    </footer>
-
-    <dialog class="destination-dialog" id="destination-dialog">
-      <button class="dialog-close" id="dialog-close" type="button" aria-label="Tutup detail">×</button>
-      <div id="dialog-content"></div>
-    </dialog>
-    <dialog class="about-dialog" id="tentang-kami" aria-labelledby="about-title">
-      <button class="dialog-close about-close" id="about-close" type="button" aria-label="Tutup Tentang Kami">×</button>
-      <div class="about-dialog-body">
-        <img class="about-logo" src="./assets/jejakbumi-icon.svg" alt="Logo JEJAKBUMI" width="64" height="64" />
-        <span class="eyebrow">TENTANG WEBSITE</span>
-        <h2 id="about-title">JEJAKBUMI</h2>
-        <p>JEJAKBUMI dibuat sebagai website rekomendasi destinasi wisata di Kabupaten Sukabumi. Website ini dikembangkan untuk mendukung penelitian skripsi dengan metode <em>Weighted Content-Based Filtering</em>, agar wisatawan dapat menemukan tujuan berdasarkan minat serta batas perjalanan.</p>
-        <p>Direktori mencantumkan destinasi Kabupaten Sukabumi dan sumber informasi Visit Sukabumi. Website meminta izin lokasi melalui browser untuk membantu menghitung jarak dan rute; pengunjung tidak perlu membuat akun.</p>
-        <div class="about-authors"><span>Dibuat oleh</span><strong>Muhammad Arif Rivan</strong><strong>Nicko Fajar Aditya</strong></div>
-        <button class="button button-green" id="about-dismiss" type="button">Tutup</button>
-      </div>
-    </dialog>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-    <script src="app.js"></script>
-  </body>
+<script src="app.js"></script>
+</body>
 </html>

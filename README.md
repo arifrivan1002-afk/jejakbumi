@@ -1,15 +1,26 @@
 # JEJAKBUMI — Explore Sukabumi
 
-Website statis untuk direktori dan rekomendasi destinasi wisata **Kabupaten Sukabumi**. Prototipe ini dibuat sesuai rancangan skripsi dengan metode *Weighted Content-Based Filtering*.
+Website statis multi halaman untuk direktori dan rekomendasi destinasi wisata **Kabupaten Sukabumi**. Prototipe ini dibuat sesuai rancangan skripsi dengan metode *Weighted Content-Based Filtering*.
+
+## Halaman
+
+- `index.html` — beranda dan pintasan fitur.
+- `wisata.html` — pencarian, filter, dan direktori destinasi.
+- `detail.html?id=curug-sawer` — detail destinasi berdasarkan parameter URL.
+- `rekomendasi.html` — rekomendasi berdasarkan minat dan batas perjalanan.
+- `rute.html?dest=curug-sawer` — peta, perbandingan rute, dan tautan navigasi Google Maps.
+- `tentang.html` — informasi website dan nama pembuat.
+
+Header dan footer dipasang bersama pada semua halaman lewat `app.js`. Tautan eksternal Visit Sukabumi hanya tersedia di footer.
 
 ## Publikasi ke GitHub Pages
 
-1. Buat repositori GitHub baru.
-2. Unggah **seluruh isi folder `website`** ke root repositori (termasuk folder `assets` dan file `.nojekyll`).
-3. Buka **Settings → Pages**. Pada **Build and deployment**, pilih **Deploy from a branch**, branch `main`, folder `/(root)`, lalu simpan.
-4. Buka tautan GitHub Pages yang diberikan. Lokasi browser memerlukan HTTPS; GitHub Pages menyediakannya.
+1. Buat repositori GitHub, lalu unggah **isi folder proyek ini** ke root repositori. Pastikan `index.html`, `app.js`, `styles.css`, file `.nojekyll`, dan folder `assets` berada langsung di root.
+2. Di GitHub, buka **Settings → Pages**.
+3. Di **Build and deployment**, pilih **Deploy from a branch**, branch `main`, folder `/(root)`, lalu simpan.
+4. Buka tautan Pages yang muncul. GitHub Pages menggunakan HTTPS, yang diperlukan untuk izin lokasi browser.
 
-GitHub Pages untuk publikasi dari branch mendukung folder root atau `/docs`. Jika ingin mempertahankan file di subfolder, pindahkan isi folder `website` ke folder bernama `docs`, lalu pilih `/docs` pada pengaturan Pages. Cara paling sederhana adalah menaruh isi `website` langsung di root.
+Jangan mengunggah folder proyek sebagai satu subfolder di dalam repositori, karena halaman awal harus ditemukan di lokasi publikasi. Jika memilih folder `/docs`, pindahkan isi proyek ke folder tersebut dan atur sumber Pages ke `/docs`.
 
 ## Menjalankan secara lokal
 
@@ -21,20 +32,19 @@ python -m http.server 8000
 
 Buka <http://localhost:8000>.
 
-## Isi website
+## Fitur
 
-- Logo JEJAKBUMI digunakan pada header, footer, dan favicon (`assets/jejakbumi-icon.svg`).
-- Katalog memuat tujuh contoh destinasi yang beralamat di Kabupaten Sukabumi; data destinasi di Kota Sukabumi tidak dimasukkan.
-- Detail wisata menampilkan gambar, alamat, ringkasan keterangan, rating, jumlah ulasan, jam kunjungan dan informasi tiket jika tersedia pada sumber.
-- Formulir rekomendasi menggunakan bobot penelitian: kategori 0,35; aktivitas 0,30; pengalaman 0,20; fasilitas 0,15.
-- Titik lokasi diminta oleh browser saat halaman dibuka. Pengunjung tidak perlu login. Jika izin ditolak atau browser tidak mendukung lokasi, tersedia pencarian asal manual serta pemilihan titik dari peta.
-- Pilihan rute tercepat dan rute terdekat (jarak jalan paling pendek dari alternatif yang diberikan layanan) dihitung dengan layanan routing berbasis OpenStreetMap. Tombol Google Maps membuka navigasi eksternal.
-- Rute berprioritas risiko rendah dan rute terindah belum dihitung. Keduanya memerlukan data risiko jalan dan titik panorama yang terverifikasi; website tidak membuat klaim keselamatan atau pemandangan tanpa data itu.
+- Logo monogram JB digunakan di header, footer, dan favicon (`assets/jejakbumi-icon.svg`).
+- Katalog berisi tujuh contoh destinasi di Kabupaten Sukabumi; wisata di Kota Sukabumi tidak dimasukkan.
+- Detail wisata menampilkan gambar, alamat, keterangan, rating, jumlah ulasan, ringkasan ulasan, jam kunjungan, dan informasi tiket jika tersedia.
+- Rekomendasi memakai bobot prototipe: kategori 0,35; aktivitas 0,30; pengalaman 0,20; fasilitas 0,15.
+- Browser meminta izin lokasi ketika halaman dibuka. Jika izin ditolak, pengguna dapat mencari titik awal secara manual.
+- Rute tercepat dan terdekat dihitung dari alternatif jaringan jalan yang diberikan layanan OpenStreetMap. Rute aman dan indah belum dihitung karena membutuhkan data risiko dan titik panorama terverifikasi.
 
 ## Sumber data dan batasan
 
-Data katalog dipilih dari [Visit Sukabumi](https://www.visitsukabumi.com/public/place). Gambar tetap dimuat dari halaman Visit Sukabumi; ringkasan ulasan ditulis ulang secara singkat dan rating/jumlah ulasan mengikuti data yang terlihat saat katalog disusun. Titik Pantai Ujung Genteng mengacu pada koordinat zonasi pesisir Jawa Barat ([Perda Provinsi Jawa Barat No. 5 Tahun 2019](https://jdihdprd.jabarprov.go.id/data/jdih/pdf/2019/Perda-No-5-Tahun-2019.pdf#page=143)); titik lain diambil dari tautan peta pada halaman destinasi. Data dan foto dapat berubah atau tidak tersedia, jadi periksa tautan sumber sebelum berangkat.
+Data dan foto destinasi dipilih dari [Visit Sukabumi](https://www.visitsukabumi.com/public/place); tautan ke situs tersebut hanya ditampilkan di footer website. Ringkasan ulasan ditulis ulang secara singkat. Rating, jumlah ulasan, informasi tempat, dan alamat dapat berubah. Titik Pantai Ujung Genteng mengacu pada [Perda Provinsi Jawa Barat No. 5 Tahun 2019](https://jdihdprd.jabarprov.go.id/data/jdih/pdf/2019/Perda-No-5-Tahun-2019.pdf#page=143); titik destinasi lainnya mengacu pada tautan peta dalam halaman destinasi sumber.
 
-Lokasi perangkat berada di memori sesi halaman dan tidak disimpan oleh JEJAKBUMI. Saat pengguna meminta rekomendasi berbatas jarak/waktu atau menghitung rute, koordinat titik awal dan tujuan dikirim ke layanan routing publik. Pencarian lokasi manual mengirim teks pencarian ke Nominatim. Google Maps hanya dibuka setelah tombolnya dipilih. Jangan mengaktifkan lokasi ketika menggunakan situs yang tidak dipercaya.
+Lokasi perangkat hanya berada di memori sesi. Saat menghitung batas perjalanan atau rute, koordinat asal dan tujuan dikirim ke layanan routing publik. Pencarian titik awal manual mengirim teks pencarian ke Nominatim. Google Maps dibuka hanya setelah tombol navigasi dipilih.
 
-Peta memakai Leaflet dan tile OpenStreetMap; rute memakai endpoint publik OSRM dan layanan routing OpenStreetMap. Layanan publik ini bersifat best-effort untuk prototipe, memiliki kebijakan penggunaan dan batas beban. Untuk penggunaan produksi, gunakan penyedia peta/geocoding/rute yang sesuai kebutuhan. Lihat [kebijakan tile OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/) dan [kebijakan Nominatim](https://operations.osmfoundation.org/policies/nominatim/).
+Peta menggunakan Leaflet dan tile OpenStreetMap; estimasi rute menggunakan endpoint publik OSRM/OpenStreetMap. Layanan tersebut bersifat best-effort dan dapat berubah atau memiliki batas penggunaan. Lihat [kebijakan tile OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/) dan [kebijakan Nominatim](https://operations.osmfoundation.org/policies/nominatim/).
